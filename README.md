@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Blackjack Card Counting & Kelly Sizing Simulator
 
-## Getting Started
+A blackjack card-counting and Kelly-criterion bet-sizing simulator built with Next.js and TypeScript. It uses a simplified basic-strategy heuristic and precomputed Monte Carlo simulation data to explore how player edge shifts with the true count under flat, spread, and Kelly betting strategies.
 
-First, run the development server:
+## Features
+
+- **Hi-Lo card counting** on a six-deck shoe with 75% penetration
+- **Edge vs. true count chart** with 95% confidence bands (flat-betting hands only)
+- **Bankroll growth charts** comparing flat, spread, and Kelly sizing at 1K–1M hand checkpoints
+- **Offline simulation engine** for regenerating results locally
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the simulator.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Regenerating simulation data
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Full checkpoint files are gitignored because they are large. To regenerate them locally:
 
-## Learn More
+```bash
+npx tsx scripts/blackjack-sim/generate.ts
+```
 
-To learn more about Next.js, take a look at the following resources:
+This runs the Monte Carlo simulation for all hand-count checkpoints and strategies, writes full results to `src/data/blackjack-sim/results-*.json`, builds the edge curve, and then exports slim web bundles.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To export web bundles only (after full checkpoints already exist):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npx tsx scripts/blackjack-sim/export-web.ts
+```
 
-## Deploy on Vercel
+Web bundles are written to `src/data/blackjack-sim/web/` and are what the UI loads at build time.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Disclaimer
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is for educational and illustrative purposes only — not gambling advice. It uses simplified strategy rules, approximate bet-sizing formulas, and a fixed rule set that may not match any real casino.
